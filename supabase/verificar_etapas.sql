@@ -30,6 +30,7 @@ from (values
   (36, 'Seguimiento ajustado', exists (select 1 from information_schema.columns where table_schema='public' and table_name='seguimiento_charlas' and column_name='tipos')),
   (37, 'Avatars de personajes', exists (select 1 from pg_proc where proname='elegir_avatar')),
   (38, 'Consolidación en los perfiles', exists (select 1 from pg_proc where proname='datos_planilla_miembro')),
-  (39, 'Primera reunión de los nuevos', exists (select 1 from pg_proc where proname='ajustar_ingreso_por_asistencia'))
+  (39, 'Primera reunión de los nuevos', exists (select 1 from pg_proc where proname='ajustar_ingreso_por_asistencia')),
+  (40, 'Arreglos de la auditoría de seguridad', exists (select 1 from pg_proc where proname='preaprobar_al_confirmar_correo'))
 ) as e(etapa, que_agrega, ok)
 order by etapa;

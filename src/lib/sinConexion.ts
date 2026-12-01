@@ -25,6 +25,12 @@ export async function guardarCache(clave: string, valor: unknown) {
   }
 }
 
+// Al cerrar sesión: borra lo guardado para el modo sin conexión (no las cargas pendientes)
+export async function borrarCache() {
+  const claves = await AsyncStorage.getAllKeys();
+  await AsyncStorage.multiRemove(claves.filter((c) => c.startsWith('vg_cache:')));
+}
+
 export async function leerCache<T>(clave: string): Promise<T | null> {
   try {
     const v = await AsyncStorage.getItem(`vg_cache:${clave}`);

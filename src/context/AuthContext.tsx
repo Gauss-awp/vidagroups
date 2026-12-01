@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
-import { esErrorDeRed, guardarCache, leerCache } from '@/lib/sinConexion';
+import { esErrorDeRed, guardarCache, leerCache, borrarCache } from '@/lib/sinConexion';
 import type { Perfil, Red } from '@/lib/types';
 
 interface AuthContextValue {
@@ -126,6 +126,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const cerrarSesion = useCallback(async () => {
     await supabase.auth.signOut();
+    // Que el próximo que use este celular no vea los datos guardados de esta cuenta
+    await borrarCache().catch(() => {});
   }, []);
 
   const value = useMemo(
